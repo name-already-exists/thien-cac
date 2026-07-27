@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { Story, Chapter } from "@/lib/data";
 import { fetchChapters, fetchRecommendedStories } from "@/lib/db";
+import { isBookmarked, toggleBookmark } from "@/lib/bookmarks";
 import { StoryCover } from "./story-cover";
 import { Icon, ScrollToTop } from "./icons";
 
@@ -232,6 +233,7 @@ export function StoryDetail({ story, onRead }: Props) {
   const [descExpanded, setDescExpanded] = useState(false);
   const [descOverflows, setDescOverflows] = useState(false);
   const descRef = useRef<HTMLDivElement>(null);
+  const [bookmarked, setBookmarked] = useState(false);
 
   useEffect(() => {
     fetchChapters(story.dbId).then((data) => {
@@ -240,6 +242,10 @@ export function StoryDetail({ story, onRead }: Props) {
     });
     fetchRecommendedStories(story.dbId).then(setRecommended);
   }, [story.dbId]);
+
+  useEffect(() => {
+    setBookmarked(isBookmarked(story.id));
+  }, [story.id]);
 
   useEffect(() => {
     setDescExpanded(false);
@@ -300,8 +306,12 @@ export function StoryDetail({ story, onRead }: Props) {
               <button className="tvc-btn tvc-btn-primary tvc-btn-lg" onClick={() => onRead(story, 1)}>
                 <Icon name="bookOpen" size={16} /> Đọc từ đầu
               </button>
-              <button className="tvc-btn tvc-btn-secondary tvc-btn-lg">
-                <Icon name="bookmark" size={16} /> Thêm vào tủ
+              <button
+                className="tvc-btn tvc-btn-secondary tvc-btn-lg"
+                onClick={() => setBookmarked(toggleBookmark(story.id))}
+              >
+                <Icon name={bookmarked ? "bookmarkCheck" : "bookmark"} size={16} />
+                {bookmarked ? "Đã có trong tủ" : "Thêm vào tủ"}
               </button>
               <button className="tvc-btn tvc-btn-ghost tvc-btn-lg">
                 <Icon name="heart" size={16} /> 4.2K

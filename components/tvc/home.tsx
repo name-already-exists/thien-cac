@@ -5,6 +5,7 @@ import type { Story } from "@/lib/data";
 import { fetchAllStories } from "@/lib/db";
 import { getReadingHistory, removeReadingEntry, type ReadingEntry } from "@/lib/reading-history";
 import { StoryCover } from "./story-cover";
+import { StoryProgressRow } from "./story-progress-row";
 import { Icon } from "./icons";
 
 type Props = {
@@ -93,55 +94,17 @@ function StoryListSection({
     <section className="tvc-section">
       <SectionHead title={title} han={han} />
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-        {entries.map(({ story: s, chapter }) => {
-          const pct = s.chapters > 0 ? Math.round((chapter / s.chapters) * 100) : 0;
-          const statusCls = s.status === "completed" ? "tvc-b-completed" : s.status === "paused" ? "tvc-b-paused" : "tvc-b-ongoing";
-          const statusDot = s.status === "completed" ? "#4A6FA5" : s.status === "paused" ? "#C9842C" : "#4A7C59";
-          const statusLabel = s.status === "completed" ? "Hoàn thành" : s.status === "paused" ? "Tạm ngưng" : "Đang ra";
-          return (
-            <div className="tvc-story-row" key={s.id} onClick={() => onPick(s)} style={{ position: "relative" }}>
-              {onRemove && (
-                <button
-                  className="tvc-btn tvc-btn-primary"
-                  style={{ position: "absolute", top: 6, right: 6, padding: "6px 8px", lineHeight: 1 }}
-                  onClick={(e) => { e.stopPropagation(); onRemove(s.id); }}
-                  title="Xóa khỏi danh sách đang đọc"
-                >
-                  <Icon name="trash" size={20} />
-                </button>
-              )}
-              <StoryCover story={s} size="sm" />
-              <div className="info">
-                <div className="title">{s.title}</div>
-                <div className="author">
-                  {s.author} · <span style={{ color: "var(--brand-primary)" }}>{s.genre}</span>
-                </div>
-                <div className="meta">
-                  <span className={`tvc-badge ${statusCls}`}>
-                    <span className="dot" style={{ background: statusDot }} />
-                    {statusLabel}
-                  </span>
-                  <span style={{ color: "var(--brand-primary)", fontWeight: 600 }}>
-                    Chương {chapter.toLocaleString("vi-VN")}
-                  </span>
-                  <span style={{ color: "var(--fg-4)" }}>/ {s.chapters.toLocaleString("vi-VN")}</span>
-                  <span>· {s.rating}★</span>
-                </div>
-                <div className="tvc-reading-bar">
-                  <div className="fill" style={{ width: `${pct}%` }} />
-                </div>
-                <div className="desc">{s.desc}</div>
-                <button
-                  className="tvc-btn tvc-btn-primary tvc-btn-sm"
-                  style={{ marginTop: 10, alignSelf: "flex-start" }}
-                  onClick={(e) => { e.stopPropagation(); onRead(s, chapter); }}
-                >
-                  <Icon name="bookOpen" size={13} /> Đọc tiếp ch.{chapter}
-                </button>
-              </div>
-            </div>
-          );
-        })}
+        {entries.map(({ story: s, chapter }) => (
+          <StoryProgressRow
+            key={s.id}
+            story={s}
+            chapter={chapter}
+            onPick={onPick}
+            onRead={onRead}
+            onRemove={onRemove}
+            removeTitle="Xóa khỏi danh sách đang đọc"
+          />
+        ))}
       </div>
     </section>
   );

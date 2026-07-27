@@ -25,8 +25,7 @@ export default function StoryPage() {
       <Header
         screen="detail"
         onNav={(target) => {
-          if (target.screen === "library") router.push("/?screen=library");
-          else router.push("/");
+          router.push(target.screen === "home" ? "/" : `/?screen=${target.screen}`);
         }}
         query=""
         setQuery={() => {}}

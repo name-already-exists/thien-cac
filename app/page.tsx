@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { Story } from "@/lib/data";
 import { Header } from "@/components/tvc/header";
 import { Home } from "@/components/tvc/home";
@@ -10,6 +10,20 @@ import { Ranking } from "@/components/tvc/ranking";
 import { Classify } from "@/components/tvc/classify";
 
 type Screen = "home" | "library" | "ranking" | "classify";
+
+function isScreen(s: string | null): s is Screen {
+  return s === "home" || s === "library" || s === "ranking" || s === "classify";
+}
+
+// useSearchParams đòi hỏi Suspense boundary khi page có thể được prerender tĩnh
+function ScreenFromQuery({ onResolve }: { onResolve: (s: Screen) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const s = searchParams.get("screen");
+    if (isScreen(s)) onResolve(s);
+  }, [searchParams, onResolve]);
+  return null;
+}
 
 export default function Page() {
   const router = useRouter();
@@ -21,13 +35,13 @@ export default function Page() {
 
   return (
     <div className="tvc-app">
+      <Suspense fallback={null}>
+        <ScreenFromQuery onResolve={setScreen} />
+      </Suspense>
       <Header
         screen={screen}
         onNav={(target) => {
-          const s = target.screen as Screen;
-          if (s === "home" || s === "library" || s === "ranking" || s === "classify") {
-            setScreen(s);
-          }
+          if (isScreen(target.screen)) setScreen(target.screen);
         }}
         query={query}
         setQuery={setQuery}

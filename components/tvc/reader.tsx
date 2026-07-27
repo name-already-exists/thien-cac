@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { Chapter, Story } from "@/lib/data";
 import { fetchChapterContent, fetchChapters } from "@/lib/db";
 import { Icon, ScrollToTop } from "./icons";
@@ -224,9 +224,17 @@ export function Reader({ story, chapterNumber, initialChapterData, onBack, onDet
     saveReaderSettings(settings);
   }, [settings]);
 
+  // Ghi nhận onChapterLoad tối đa 1 lần mỗi chương — effect này có thể chạy lại
+  // nhiều lần cho cùng 1 chương (chapterCache?.num đổi sau setChapterCache, hoặc
+  // StrictMode double-invoke), nếu không sẽ báo lượt đọc 2 lần.
+  const loadedChapterRef = useRef<number | null>(null);
+
   useEffect(() => {
     if (chapterCache?.num === currentChapter) {
-      if (chapterCache) onChapterLoad?.(currentChapter, chapterCache.title);
+      if (chapterCache && loadedChapterRef.current !== currentChapter) {
+        loadedChapterRef.current = currentChapter;
+        onChapterLoad?.(currentChapter, chapterCache.title);
+      }
       return;
     }
     let cancelled = false;
@@ -237,7 +245,10 @@ export function Reader({ story, chapterNumber, initialChapterData, onBack, onDet
         title: data?.title ?? '',
         content: data?.content ?? '',
       });
-      if (data) onChapterLoad?.(currentChapter, data.title);
+      if (data && loadedChapterRef.current !== currentChapter) {
+        loadedChapterRef.current = currentChapter;
+        onChapterLoad?.(currentChapter, data.title);
+      }
     });
     return () => { cancelled = true; };
   }, [story.dbId, currentChapter, chapterCache?.num]); // eslint-disable-line react-hooks/exhaustive-deps

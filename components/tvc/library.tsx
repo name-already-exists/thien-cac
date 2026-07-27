@@ -4,7 +4,10 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import type { Story } from "@/lib/data";
 import { fetchAllStories } from "@/lib/db";
+import { getReadingHistory, removeReadingEntry, type ReadingEntry } from "@/lib/reading-history";
+import { getBookmarks, removeBookmark } from "@/lib/bookmarks";
 import { StoryCover } from "./story-cover";
+import { StoryProgressRow } from "./story-progress-row";
 import { Icon } from "./icons";
 
 type Props = {
@@ -29,10 +32,33 @@ function EmptyState({ message }: { message: string }) {
 export function Library({ onPick, onRead }: Props) {
   const [tab, setTab] = useState<Tab>("reading");
   const [stories, setStories] = useState<Story[]>([]);
+  const [history, setHistory] = useState<ReadingEntry[]>([]);
+  const [bookmarks, setBookmarks] = useState<string[]>([]);
 
   useEffect(() => {
     fetchAllStories().then(setStories);
+    setHistory(getReadingHistory());
+    setBookmarks(getBookmarks());
   }, []);
+
+  const storyMap = new Map(stories.map((s) => [s.id, s]));
+  const historyEntries = history
+    .map((e) => ({ story: storyMap.get(e.id), chapter: e.chapter, readAt: e.readAt }))
+    .filter((e): e is { story: Story; chapter: number; readAt: number } => e.story !== undefined);
+
+  const readingEntries = historyEntries.filter(({ story, chapter }) => chapter < story.chapters);
+  const finishedEntries = historyEntries.filter(({ story, chapter }) => chapter >= story.chapters);
+  const savedStories = stories.filter((s) => bookmarks.includes(s.id));
+
+  const handleRemoveHistory = (storyId: string) => {
+    removeReadingEntry(storyId);
+    setHistory(getReadingHistory());
+  };
+
+  const handleRemoveBookmark = (storyId: string) => {
+    removeBookmark(storyId);
+    setBookmarks(getBookmarks());
+  };
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "reading",  label: "Đang đọc"     },
@@ -64,23 +90,92 @@ export function Library({ onPick, onRead }: Props) {
       </div>
 
       {tab === "reading" && (
-        <EmptyState message="Đăng nhập để xem lịch sử đọc của đạo hữu." />
+        readingEntries.length > 0 ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            {readingEntries.map(({ story: s, chapter }) => (
+              <StoryProgressRow
+                key={s.id}
+                story={s}
+                chapter={chapter}
+                onPick={onPick}
+                onRead={onRead}
+                onRemove={handleRemoveHistory}
+                removeTitle="Xóa khỏi danh sách đang đọc"
+              />
+            ))}
+          </div>
+        ) : (
+          <EmptyState message="Đạo hữu chưa đọc dở quyển nào. Ghé Bảng Phong Vân để bắt đầu." />
+        )
       )}
 
       {tab === "saved" && (
-        <div className="tvc-cover-grid">
-          {stories.map((s) => (
-            <div className="tvc-cover-card" key={s.id} onClick={() => onPick(s)}>
-              <StoryCover story={s} size="md" />
-              <div className="ti">{s.title}</div>
-              <div className="au">{s.author}</div>
-            </div>
-          ))}
-        </div>
+        savedStories.length > 0 ? (
+          <div className="tvc-cover-grid">
+            {savedStories.map((s) => (
+              <div className="tvc-cover-card" key={s.id} style={{ position: "relative" }}>
+                <button
+                  className="tvc-btn tvc-btn-primary"
+                  style={{ position: "absolute", top: 8, right: 8, zIndex: 1, padding: "6px 8px", lineHeight: 1 }}
+                  onClick={(e) => { e.stopPropagation(); handleRemoveBookmark(s.id); }}
+                  title="Bỏ đánh dấu"
+                >
+                  <Icon name="trash" size={16} />
+                </button>
+                <div onClick={() => onPick(s)}>
+                  <StoryCover story={s} size="md" />
+                  <div className="ti">{s.title}</div>
+                  <div className="au">{s.author}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyState message={'Bấm "Thêm vào tủ" ở trang chi tiết truyện để lưu lại đây.'} />
+        )
       )}
 
-      {(tab === "history" || tab === "finished") && (
-        <EmptyState message="Tiếp tục khám phá Bảng Phong Vân để tìm quyển hợp ý đạo hữu." />
+      {tab === "history" && (
+        historyEntries.length > 0 ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            {historyEntries.map(({ story: s, chapter, readAt }) => (
+              <StoryProgressRow
+                key={s.id}
+                story={s}
+                chapter={chapter}
+                readAt={readAt}
+                onPick={onPick}
+                onRead={onRead}
+                onRemove={handleRemoveHistory}
+                removeTitle="Xóa khỏi lịch sử"
+              />
+            ))}
+          </div>
+        ) : (
+          <EmptyState message="Lịch sử đọc của đạo hữu sẽ hiện ở đây." />
+        )
+      )}
+
+      {tab === "finished" && (
+        finishedEntries.length > 0 ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            {finishedEntries.map(({ story: s, chapter }) => (
+              <StoryProgressRow
+                key={s.id}
+                story={s}
+                chapter={chapter}
+                onPick={onPick}
+                onRead={onRead}
+                readChapter={1}
+                readLabel="Đọc lại từ đầu"
+                onRemove={handleRemoveHistory}
+                removeTitle="Xóa khỏi lịch sử"
+              />
+            ))}
+          </div>
+        ) : (
+          <EmptyState message="Tiếp tục khám phá Bảng Phong Vân để tìm quyển hợp ý đạo hữu." />
+        )
       )}
     </div>
   );

@@ -24,3 +24,11 @@ export function removeReadingEntry(storyId: string) {
   const list = getReadingHistory().filter((e) => e.id !== storyId);
   localStorage.setItem(KEY, JSON.stringify(list));
 }
+
+export function formatReadAt(ms: number): string {
+  const diff = Math.floor((Date.now() - ms) / 86_400_000);
+  if (diff <= 0) return "Hôm nay";
+  if (diff === 1) return "Hôm qua";
+  if (diff < 30) return `${diff} ngày trước`;
+  return new Date(ms).toLocaleDateString("vi-VN");
+}
