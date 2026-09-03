@@ -1,7 +1,7 @@
 # dieu-khien — Bảng Điều Khiển Crawl & Import
 
 App local có giao diện web, thay thế việc gọi tay 2 slash-command `/crawl` và `/import`:
-dán 1 URL truyện → tự nhận diện nguồn (metruyenchuvn.com / truyenyy.co / khotruyenchu.fun) →
+dán 1 URL truyện → tự nhận diện nguồn (metruyenchuvn.org / truyenyy.co / khotruyenchu.fun) →
 tự discover → tự crawl (song song nội bộ) → tự import vào Supabase (song song nội bộ) →
 theo dõi tiến độ/log realtime, retry được từng chương lỗi.
 

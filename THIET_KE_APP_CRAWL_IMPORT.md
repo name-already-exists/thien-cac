@@ -27,7 +27,7 @@ Xây 1 **app JS chạy local, có giao diện (web UI)**, thay thế việc ph�
 
 ## 4. Luồng nghiệp vụ (1 truyện, end-to-end)
 
-1. Dán URL truyện vào UI → backend tự nhận diện nguồn theo domain (`metruyenchuvn.com` / `truyenyy.co` / `khotruyenchu.fun`).
+1. Dán URL truyện vào UI → backend tự nhận diện nguồn theo domain (`metruyenchuvn.org` / `truyenyy.co` / `khotruyenchu.fun`).
 2. **Discover**: quét toàn bộ danh sách chương → biết tổng số chương, lưu cache như hiện tại.
 3. **Crawl**: tự chia N range (mặc định 4, cấu hình được), chạy song song nội bộ, progress bar theo số chương tải xong/tổng, tự log chương lỗi.
 4. **Import**: bước 1 upsert story-only (author/genre/story), rồi import chương theo range song song nội bộ — tương tự.

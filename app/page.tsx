@@ -74,6 +74,10 @@ export default function Page() {
           天 閣
         </div>
         <div>Thiên Các · Nơi vạn quyển hội tụ</div>
+        <div style={{ marginTop: 10, display: "flex", justifyContent: "center", gap: 16 }}>
+          <a href="/dieu-khoan-su-dung" style={{ color: "var(--fg-3)" }}>Điều khoản sử dụng</a>
+          <a href="/chinh-sach-bao-mat" style={{ color: "var(--fg-3)" }}>Chính sách bảo mật</a>
+        </div>
       </footer>
     </div>
   );

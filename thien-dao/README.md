@@ -6,7 +6,7 @@ Các crawler thu thập nội dung truyện từ nhiều nguồn khác nhau.
 
 | Crawler | Nguồn | Hướng dẫn |
 |---------|-------|-----------|
-| metruyenchuvn-crawler | metruyenchuvn.com | [README](crawlers/metruyenchuvn-crawler/README.md) |
+| metruyenchuvn-crawler | metruyenchuvn.org | [README](crawlers/metruyenchuvn-crawler/README.md) |
 | khotruyenchu-crawler | khotruyenchu.fun | [README](crawlers/khotruyenchu-crawler/README.md) |
 
 ## Cấu trúc output chung

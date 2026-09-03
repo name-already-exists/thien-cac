@@ -32,7 +32,7 @@ function parseArgs() {
 
 function printHelp() {
   console.log(`
-Crawler truyện từ metruyenchuvn.com
+Crawler truyện từ metruyenchuvn.org
 ────────────────────────────────────────────────────
 Bước 1 — lấy cache URL chương:
   node index.js <story-url> --discover
@@ -46,10 +46,10 @@ Options (bước 2):
   --chapter N   Chỉ tải đúng chương N
 
 Ví dụ:
-  node index.js https://metruyenchuvn.com/tien-nghich --discover
-  node index.js https://metruyenchuvn.com/tien-nghich --from 1 --to 494
-  node index.js https://metruyenchuvn.com/tien-nghich --from 495 --to 988
-  node index.js https://metruyenchuvn.com/tien-nghich --chapter 50
+  node index.js https://metruyenchuvn.org/tien-nghich --discover
+  node index.js https://metruyenchuvn.org/tien-nghich --from 1 --to 494
+  node index.js https://metruyenchuvn.org/tien-nghich --from 495 --to 988
+  node index.js https://metruyenchuvn.org/tien-nghich --chapter 50
 
 Lưu ý:
   - Dữ liệu lưu tại:  thien-dao/storage/<slug>/
@@ -67,7 +67,7 @@ async function main() {
 
   const paths = resolveStoryPaths(args.url);
   if (!paths) {
-    console.error('URL không hợp lệ. Ví dụ: https://metruyenchuvn.com/tien-nghich');
+    console.error('URL không hợp lệ. Ví dụ: https://metruyenchuvn.org/tien-nghich');
     process.exit(1);
   }
   const { storySlug, storyUrl, outputDir, cacheFile } = paths;

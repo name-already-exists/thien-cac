@@ -1,6 +1,6 @@
 # metruyenchuvn-crawler
 
-Crawler thu thập truyện từ [metruyenchuvn.com](https://metruyenchuvn.com).
+Crawler thu thập truyện từ [metruyenchuvn.org](https://metruyenchuvn.org).
 
 ## Cài đặt
 
@@ -36,19 +36,19 @@ node index.js <url-truyện> [--from N] [--to N] [--chapter N]
 
 ```bash
 # Bước 1: lấy cache (chạy 1 lần, hoặc khi truyện ra chương mới)
-node index.js https://metruyenchuvn.com/tien-nghich --discover
+node index.js https://metruyenchuvn.org/tien-nghich --discover
 
 # Bước 2: tải toàn bộ
-node index.js https://metruyenchuvn.com/tien-nghich
+node index.js https://metruyenchuvn.org/tien-nghich
 
 # Bước 2: tải song song 4 khoảng (mỗi terminal 1 lệnh)
-node index.js https://metruyenchuvn.com/tien-nghich --from 1    --to 494
-node index.js https://metruyenchuvn.com/tien-nghich --from 495  --to 988
-node index.js https://metruyenchuvn.com/tien-nghich --from 989  --to 1482
-node index.js https://metruyenchuvn.com/tien-nghich --from 1483 --to 1976
+node index.js https://metruyenchuvn.org/tien-nghich --from 1    --to 494
+node index.js https://metruyenchuvn.org/tien-nghich --from 495  --to 988
+node index.js https://metruyenchuvn.org/tien-nghich --from 989  --to 1482
+node index.js https://metruyenchuvn.org/tien-nghich --from 1483 --to 1976
 
 # Bước 2: tải đúng 1 chương
-node index.js https://metruyenchuvn.com/tien-nghich --chapter 50
+node index.js https://metruyenchuvn.org/tien-nghich --chapter 50
 ```
 
 ## Cấu trúc output
@@ -74,7 +74,7 @@ thien-dao/
   "author": "Nhĩ Căn",
   "genre": "Tiên Hiệp",
   "total_num_chapters": "1976",
-  "story_source": "https://metruyenchuvn.com/tien-nghich",
+  "story_source": "https://metruyenchuvn.org/tien-nghich",
   "story_status": "Full"
 }
 ```

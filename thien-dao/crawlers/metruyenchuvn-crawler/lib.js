@@ -7,7 +7,7 @@ const path = require('path');
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
-const BASE_URL = 'https://metruyenchuvn.com';
+const BASE_URL = 'https://metruyenchuvn.org';
 const DELAY_MS = 1200;
 const RETRY_COUNT = 3;
 const RETRY_DELAY_MS = 3000;

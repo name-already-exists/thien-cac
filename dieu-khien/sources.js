@@ -8,7 +8,7 @@ import khotruyenchuLib from '../thien-dao/crawlers/khotruyenchu-crawler/lib.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SOURCES = {
-  metruyenchuvn: { label: 'MeTruyenChuVN', domain: /metruyenchuvn\.com/i },
+  metruyenchuvn: { label: 'MeTruyenChuVN', domain: /metruyenchuvn\.(org|com)/i },
   truyenyy:      { label: 'TruyenYY',      domain: /truyenyy\.co/i },
   khotruyenchu:  { label: 'KhoTruyenChu',  domain: /khotruyenchu\.fun/i },
 };

@@ -3,7 +3,7 @@ const addrEl = document.getElementById('addr');
 addrEl.textContent = location.host;
 
 const SOURCE_PATTERNS = [
-  { id: 'metruyenchuvn', label: 'MeTruyenChuVN', re: /metruyenchuvn\.com/i },
+  { id: 'metruyenchuvn', label: 'MeTruyenChuVN', re: /metruyenchuvn\.(org|com)/i },
   { id: 'truyenyy', label: 'TruyenYY', re: /truyenyy\.co/i },
   { id: 'khotruyenchu', label: 'KhoTruyenChu', re: /khotruyenchu\.fun/i },
 ];
@@ -325,16 +325,16 @@ function renderAdd() {
       <div class="form-subtitle">Dán URL truyện — app tự nhận diện nguồn, discover, crawl và import.</div>
       <div class="form-card">
         <div class="field-label">URL truyện</div>
-        <input type="text" class="text-input" id="add-url" placeholder="https://metruyenchuvn.com/truyen/..." value="${esc(state.addUrl)}"/>
+        <input type="text" class="text-input" id="add-url" placeholder="https://metruyenchuvn.org/truyen/..." value="${esc(state.addUrl)}"/>
         <div class="detect-row">
           ${detected ? `<div class="detect-ok">${icon.check} Đã nhận diện nguồn: ${esc(detected.label)}</div>` : ''}
-          ${showUnknown ? `<div class="detect-bad">Không nhận diện được nguồn — hỗ trợ metruyenchuvn.com, truyenyy.co, khotruyenchu.fun</div>` : ''}
+          ${showUnknown ? `<div class="detect-bad">Không nhận diện được nguồn — hỗ trợ metruyenchuvn.org, truyenyy.co, khotruyenchu.fun</div>` : ''}
         </div>
         <button class="btn btn-primary submit-btn" id="add-submit" ${!detected || state.addSubmitting ? 'disabled' : ''}>
           ${state.addSubmitting ? 'Đang khởi động…' : 'Bắt đầu pipeline (Discover ▸ Crawl ▸ Import)'}
         </button>
         <div class="source-chips">
-          <span class="source-chip">metruyenchuvn.com</span>
+          <span class="source-chip">metruyenchuvn.org</span>
           <span class="source-chip">truyenyy.co</span>
           <span class="source-chip">khotruyenchu.fun</span>
         </div>

@@ -4,7 +4,7 @@
  * Re-scan toàn bộ trang AJAX, dùng TEXT link ("Chương 480") thay vì URL number
  * để tìm các chương bị bỏ sót do format URL không chuẩn.
  * Dùng: node fix-cache.js <story-url> <chapter1,chapter2,...>
- * VD:   node fix-cache.js https://metruyenchuvn.com/huyen-giam-tien-toc 480,637,690
+ * VD:   node fix-cache.js https://metruyenchuvn.org/huyen-giam-tien-toc 480,637,690
  */
 'use strict';
 
@@ -13,7 +13,7 @@ const cheerio = require('cheerio');
 const fs = require('fs');
 const path = require('path');
 
-const BASE_URL = 'https://metruyenchuvn.com';
+const BASE_URL = 'https://metruyenchuvn.org';
 const DELAY_MS = 1000;
 const OUTPUT_BASE = path.join(__dirname, '../../storage');
 

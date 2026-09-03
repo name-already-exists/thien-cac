@@ -1,13 +1,13 @@
-Crawl a story from metruyenchuvn.com, truyenyy.co, or khotruyenchu.fun in 2 steps: discover then 4 parallel instances.
+Crawl a story from metruyenchuvn.org, truyenyy.co, or khotruyenchu.fun in 2 steps: discover then 4 parallel instances.
 
 Usage: /crawl <story-url>
-Example: /crawl https://metruyenchuvn.com/tien-nghich
+Example: /crawl https://metruyenchuvn.org/tien-nghich
 Example: /crawl https://truyenyy.co/truyen/kiem-lai
 Example: /crawl https://khotruyenchu.fun/truyen/tien-nghich/
 
 ## Detect crawler
 
-- URL contains `metruyenchuvn.com` → use `thien-dao/crawlers/metruyenchuvn-crawler`
+- URL contains `metruyenchuvn.org` → use `thien-dao/crawlers/metruyenchuvn-crawler`
 - URL contains `truyenyy.co` → use `thien-dao/crawlers/truyenyy-crawler`
 - URL contains `khotruyenchu.fun` → use `thien-dao/crawlers/khotruyenchu-crawler`
 
@@ -26,7 +26,7 @@ node index.js <story-url> --discover
 
 After discover completes, read the cache file to get the total chapter count:
 - Cache path: `thien-dao/storage/<slug>/.cache.json`
-- The slug is the last path segment of the URL (e.g. `tien-nghich` from `https://metruyenchuvn.com/tien-nghich`, or `kiem-lai` from `https://truyenyy.co/truyen/kiem-lai`)
+- The slug is the last path segment of the URL (e.g. `tien-nghich` from `https://metruyenchuvn.org/tien-nghich`, or `kiem-lai` from `https://truyenyy.co/truyen/kiem-lai`)
 - Use PowerShell: `(Get-Content "thien-dao/storage/<slug>/.cache.json" | ConvertFrom-Json).PSObject.Properties.Name.Count`
 
 **Step 3 — Split into 4 ranges and run in parallel**

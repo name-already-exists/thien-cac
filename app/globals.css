@@ -1254,3 +1254,31 @@
 
 /* Mobile search results (inside portal) */
 .tvc-m-search-results { border-top: 1px solid var(--border-1); max-height: 60vh; overflow-y: auto; }
+
+/* ─── Legal pages (Terms / Privacy) ─── */
+.tvc-legal-header {
+  padding: 32px 0 24px; border-bottom: 1px solid var(--border-1);
+}
+.tvc-legal-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--fg-2); text-decoration: none;
+  margin-bottom: 16px; transition: color 120ms;
+}
+.tvc-legal-back:hover { color: var(--brand-primary); }
+.tvc-legal-header h1 {
+  font-family: var(--font-serif-vn); font-size: var(--fs-h1); line-height: var(--lh-h1);
+  font-weight: 700; color: var(--fg-ink); margin: 0 0 8px;
+}
+.tvc-legal-header .updated { font-size: 13px; color: var(--fg-3); }
+.tvc-legal-body { padding: 32px 0 64px; }
+.tvc-legal-body h2 {
+  font-family: var(--font-serif-vn); font-size: var(--fs-h3); line-height: var(--lh-h3);
+  font-weight: 700; color: var(--fg-ink); margin: 36px 0 12px;
+}
+.tvc-legal-body h2:first-child { margin-top: 0; }
+.tvc-legal-body p { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-2); margin: 0 0 14px; }
+.tvc-legal-body ul { margin: 0 0 14px; padding-left: 22px; }
+.tvc-legal-body li { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-2); margin-bottom: 6px; }
+.tvc-legal-body strong { color: var(--fg-1); font-weight: 600; }
+.tvc-legal-body a { color: var(--brand-primary); text-decoration: underline; text-underline-offset: 2px; }
+.tvc-legal-body a:hover { color: var(--brand-primary-hover); }

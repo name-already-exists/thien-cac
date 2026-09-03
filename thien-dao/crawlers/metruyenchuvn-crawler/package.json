@@ -1,7 +1,7 @@
 {
   "name": "metruyenchuvn-crawler",
   "version": "1.0.0",
-  "description": "Crawler thu thập dữ liệu truyện từ metruyenchuvn.com",
+  "description": "Crawler thu thập dữ liệu truyện từ metruyenchuvn.org",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
