@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Chapter, Story } from "@/lib/data";
 import { fetchChapterContent, fetchChapters } from "@/lib/db";
 import { Icon, ScrollToTop } from "./icons";
@@ -252,6 +252,21 @@ export function Reader({ story, chapterNumber, initialChapterData, onBack, onDet
     });
     return () => { cancelled = true; };
   }, [story.dbId, currentChapter, chapterCache?.num]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Sang chương khác thì về đầu trang, không để kẹt ở vị trí cuộn của chương cũ
+  const scrolledChapterRef = useRef(currentChapter);
+  useLayoutEffect(() => {
+    if (scrolledChapterRef.current === currentChapter) return;
+    scrolledChapterRef.current = currentChapter;
+    window.scrollTo(0, 0);
+  }, [currentChapter]);
+
+  // Đọc xong chương này là có sẵn chương sau
+  useEffect(() => {
+    if (!loading && currentChapter < story.chapters) {
+      fetchChapterContent(story.dbId, currentChapter + 1).catch(() => {});
+    }
+  }, [loading, currentChapter, story.dbId, story.chapters]);
 
   const { bg, fg } = THEME_MAP[theme];
   const readerTopBg = theme === "night" ? "rgba(26,26,26,0.92)" : "rgba(245,239,227,0.92)";

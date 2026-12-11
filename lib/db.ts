@@ -86,6 +86,11 @@ function mapChapter(row: any): Chapter {
 
 /** Một truyện theo slug */
 export async function fetchStoryBySlug(slug: string): Promise<Story | null> {
+  // Vừa từ danh sách bấm vào thì dùng lại dữ liệu đã có, khỏi chờ mạng
+  if (allStoriesPromise && Date.now() - allStoriesFetchedAt <= ALL_STORIES_TTL_MS) {
+    const cached = (await allStoriesPromise).find((s) => s.id === slug)
+    if (cached) return cached
+  }
   const { data, error } = await createClient()
     .from('stories')
     .select(STORY_SELECT)
@@ -162,11 +167,38 @@ export async function fetchChapters(storyDbId: number): Promise<Chapter[]> {
   return all
 }
 
-/** Nội dung một chương cụ thể */
-export async function fetchChapterContent(
+type ChapterContent = { chapterNumber: number; title: string; content: string }
+
+const CHAPTER_CACHE_MAX = 10
+const chapterContentCache = new Map<string, Promise<ChapterContent | null>>()
+
+/** Nội dung một chương cụ thể — giữ vài chương gần nhất để tải trước chương kế / lùi lại không phải chờ */
+export function fetchChapterContent(
   storyDbId: number,
   chapterNumber: number,
-): Promise<{ chapterNumber: number; title: string; content: string } | null> {
+): Promise<ChapterContent | null> {
+  const key = `${storyDbId}:${chapterNumber}`
+  const cached = chapterContentCache.get(key)
+  if (cached) return cached
+
+  const promise = loadChapterContent(storyDbId, chapterNumber)
+  chapterContentCache.set(key, promise)
+  // Lỗi hoặc chương chưa có thì không giữ lại, để lần sau thử tải lại
+  promise.then(
+    (c) => { if (!c) chapterContentCache.delete(key) },
+    () => { chapterContentCache.delete(key) },
+  )
+  if (chapterContentCache.size > CHAPTER_CACHE_MAX) {
+    const oldest = chapterContentCache.keys().next().value
+    if (oldest) chapterContentCache.delete(oldest)
+  }
+  return promise
+}
+
+async function loadChapterContent(
+  storyDbId: number,
+  chapterNumber: number,
+): Promise<ChapterContent | null> {
   const { data, error } = await createClient()
     .from('chapters')
     .select('chapter_number, title, chapter_contents ( content )')

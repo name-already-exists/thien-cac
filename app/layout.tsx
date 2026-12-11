@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Noto_Serif, Noto_Serif_SC, Ma_Shan_Zheng, JetBrains_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, Noto_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -14,17 +14,9 @@ const notoSerif = Noto_Serif({
   weight: ["400", "600", "700"],
 });
 
-const notoSerifSC = Noto_Serif_SC({
-  variable: "--font-noto-serif-sc",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-});
-
-const maShanZheng = Ma_Shan_Zheng({
-  variable: "--font-ma-shan-zheng",
-  subsets: ["latin"],
-  weight: ["400"],
-});
+// Chữ Hán chỉ để trang trí nên dùng font hệ thống: web font Hán kéo về hàng chục file
+// (~1.6MB) và hàng trăm @font-face, làm trang giật trên điện thoại.
+const HAN_FONTS = "'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', STSong, SimSun";
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
@@ -59,12 +51,12 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${beVietnamPro.variable} ${notoSerif.variable} ${notoSerifSC.variable} ${maShanZheng.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${beVietnamPro.variable} ${notoSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
       style={{
         "--font-sans-tvc": "var(--font-be-vietnam-pro), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         "--font-serif-vn": "var(--font-noto-serif), Georgia, serif",
-        "--font-serif-han": "var(--font-noto-serif-sc), var(--font-noto-serif), serif",
-        "--font-display-han": "var(--font-ma-shan-zheng), cursive",
+        "--font-serif-han": `var(--font-noto-serif), ${HAN_FONTS}, serif`,
+        "--font-display-han": `${HAN_FONTS}, cursive`,
         "--font-reader": "var(--font-noto-serif), Georgia, serif",
         "--font-mono-tvc": "var(--font-jetbrains-mono), 'SF Mono', Menlo, monospace",
       } as React.CSSProperties}
