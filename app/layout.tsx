@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Noto_Serif, Noto_Serif_SC, Ma_Shan_Zheng, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -37,9 +37,18 @@ export const metadata: Metadata = {
   description: "Nơi vạn quyển hội tụ — Đọc truyện tiên hiệp, kiếm hiệp, huyền ảo.",
   icons: {
     icon: "/seal.svg",
-    apple: "/seal.svg",
+    apple: "/icons/apple-touch-icon.png",
     shortcut: "/seal.svg",
   },
+  appleWebApp: {
+    capable: true,
+    title: "Thiên Các",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F5EFE3",
 };
 
 export default function RootLayout({
